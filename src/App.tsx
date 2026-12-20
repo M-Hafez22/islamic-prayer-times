@@ -6,7 +6,7 @@ import Footer from './components/Footer';
 import { FetchedDataProvider } from './components/contexts/FetchedDataContext';
 import { LanguageProvider } from './components/contexts/languageContext';
 import { ThemeProvider, ThemeContext } from './components/contexts/ThemeContext';
-import './styles/main.scss';
+import './styles/main.css';
 
 function App() {
   return (

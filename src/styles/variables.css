@@ -1,0 +1,27 @@
+:root {
+  --clr: #444;
+  --clr-shade-1: #5e5e5e;
+  --clr-shade-2: #777;
+  --clr-shade-3: #919191;
+  --active-clr: #0ec094;
+  --clr-dark: #04161f;
+  --clr-light: #e7e7e7;
+  --active-clr-dark: #00c192;
+  --active-clr-light: #07352a;
+  --border-radius: 20px;
+}
+
+/* Theme colors, set by the .dark and .light classes on .app */
+.dark {
+  --bg: var(--clr-dark);
+  --fg: var(--clr-light);
+  --accent: var(--active-clr-dark);
+  --card-shadow: rgba(255, 255, 255, 0.48);
+}
+
+.light {
+  --bg: var(--clr-light);
+  --fg: var(--clr-dark);
+  --accent: var(--active-clr-light);
+  --card-shadow: rgba(0, 0, 0, 0.48);
+}
