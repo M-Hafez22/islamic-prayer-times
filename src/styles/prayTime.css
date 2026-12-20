@@ -44,3 +44,9 @@
   font-weight: bolder;
   color: var(--accent);
 }
+
+.prayTimeLight .error,
+.prayTimeDark .error {
+  padding: 1em;
+  font-size: 1.25em;
+}
