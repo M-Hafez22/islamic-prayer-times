@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { LanguageProvider, LanguageContext } from '../languageContext';
+import { LanguageProvider, LanguageContext, getInitialLanguage } from '../languageContext';
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -78,7 +78,7 @@ describe('LanguageProvider', () => {
       </LanguageProvider>
     );
 
-    expect(screen.getByText('Language:')).toBeInTheDocument();
+    expect(screen.getByText('Language: en')).toBeInTheDocument();
 
     act(() => {
       screen.getByText('Set Spanish').click();
@@ -86,5 +86,44 @@ describe('LanguageProvider', () => {
 
     expect(screen.getByText('Language: es')).toBeInTheDocument();
     expect(localStorageMock.getItem('language')).toBe('es');
+  });
+});
+
+describe('getInitialLanguage', () => {
+  const setBrowserLanguage = (language: string | undefined) =>
+    Object.defineProperty(window.navigator, 'language', { value: language, configurable: true });
+
+  beforeEach(() => {
+    localStorageMock.clear();
+  });
+
+  afterEach(() => {
+    setBrowserLanguage('en-US');
+  });
+
+  it('uses the saved language', () => {
+    localStorageMock.setItem('language', 'ar');
+    expect(getInitialLanguage()).toBe('ar');
+  });
+
+  it('ignores an invalid saved language', () => {
+    localStorageMock.setItem('language', '');
+    setBrowserLanguage('ar-EG');
+    expect(getInitialLanguage()).toBe('ar');
+  });
+
+  it('uses Arabic for an Arabic browser', () => {
+    setBrowserLanguage('ar');
+    expect(getInitialLanguage()).toBe('ar');
+  });
+
+  it('uses English for other browser languages', () => {
+    setBrowserLanguage('fr-FR');
+    expect(getInitialLanguage()).toBe('en');
+  });
+
+  it('uses Arabic if the browser language is unknown', () => {
+    setBrowserLanguage(undefined);
+    expect(getInitialLanguage()).toBe('ar');
   });
 });

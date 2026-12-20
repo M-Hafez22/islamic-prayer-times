@@ -14,7 +14,6 @@ export default function LanguageToggle() {
 
   const toggle = (e: { currentTarget: { value: string; }; }) => {
     setLanguage(e.currentTarget.value)
-    localStorage.setItem("language", (e.currentTarget.value))
   }
 
   return (
