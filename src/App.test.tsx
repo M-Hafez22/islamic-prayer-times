@@ -69,6 +69,15 @@ describe('Testing App', () => {
       );
       expect(getAllByTestId('app')[0].classList).toContain('light');
     });
+
+    it('dark theme when it is saved', () => {
+      localStorage.setItem('isDark', 'true');
+
+      const { getByTestId } = render(<App />);
+
+      expect(getByTestId('app').classList).toContain('dark');
+      localStorage.clear();
+    });
   });
 
   describe("MainContent Component", () => {

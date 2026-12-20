@@ -6,6 +6,14 @@ import { LanguageContext } from "./contexts/languageContext"
 import { ThemeContext } from "./contexts/ThemeContext"
 import useNextPrayer from "./hooks/useNextPray"
 
+const PRAYERS = [
+  { key: "Fajr", ar: "الفجر" },
+  { key: "Dhuhr", ar: "الظهر" },
+  { key: "Asr", ar: "العصر" },
+  { key: "Maghrib", ar: "المغرب" },
+  { key: "Isha", ar: "العشاء" },
+]
+
 function PrayTimes() {
   // Contexts
   const context = useContext(LanguageContext);
@@ -21,34 +29,15 @@ function PrayTimes() {
     throw new Error("useContext must be used within a FetchedDataProvider")
   }
 
-  const { loaded, data } = fetchedDataContext
+  const { loaded, data, error } = fetchedDataContext
 
-  // Get Prayer Time
-  const timings = loaded && data?.timings
-
-  // Remove additional data
-  const additional = [
-    "Sunrise",
-    "Imsak",
-    "Midnight",
-    "Sunset",
-    "Firstthird",
-    "Lastthird",
-  ]
-  additional.forEach(i => {
-    if (timings) {
-      delete timings[i]
-    }
-  })
+  // Get Prayer Times (the API also returns Sunrise, Midnight, ... which are not shown)
+  const timings = loaded ? data?.timings : undefined
+  const prayTimes = timings ? PRAYERS.map(p => timings[p.key]) : []
+  const [remaineTime, nextPray] = useNextPrayer(prayTimes)
 
   // Get Prayer Names
-  const prayer_en = timings ? Object.keys(timings) : []
-  const prayer_ar = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"]
-  const prayerNames = language === "en" ? prayer_en : prayer_ar
-
-  // Get Prayer Times
-  const prayTimes = timings ? Object.values(timings) : []
-  const [remaineTime, nextPray] = useNextPrayer(prayTimes)
+  const prayerNames = PRAYERS.map(p => (language === "en" ? p.key : p.ar))
 
   // Prayer Card
   const prayerTimeList = prayerNames.map((p, i) => (
@@ -77,11 +66,19 @@ function PrayTimes() {
     <div
       className={isDark ? "prayTimeDark" : "prayTimeLight"}
       data-testid={"prayTime"}
+      dir={language === "ar" ? "rtl" : "ltr"}
     >
-      <ul style={{ flexDirection: language === "ar" ? "row-reverse" : "row" }}>
-        {loaded && prayerTimeList}
+      <ul>
+        {timings && prayerTimeList}
       </ul>
-      {loaded && <RemainTime text={text} prayer={prayer} time={remaineTime} />}
+      {timings && <RemainTime text={text} prayer={prayer} time={remaineTime} />}
+      {!loaded && error && (
+        <p className="error" role="alert">
+          {language === "ar"
+            ? "تعذر تحميل مواقيت الصلاة، تحقق من اتصالك بالإنترنت"
+            : "Could not load the prayer times, check your internet connection"}
+        </p>
+      )}
     </div>
   )
 }

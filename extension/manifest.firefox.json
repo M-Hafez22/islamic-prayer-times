@@ -1,0 +1,12 @@
+{
+  "author": "Mohamed Hafez",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{76137a5e-03b7-4d4a-988d-650054bdf289}",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["locationInfo"]
+      }
+    }
+  }
+}

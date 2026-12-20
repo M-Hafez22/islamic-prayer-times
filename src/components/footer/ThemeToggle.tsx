@@ -15,13 +15,15 @@ function ThemeToggle() {
     <div className="radio">
       <RadioButton
         label="Dark"
-        value={'en'}
+        name="theme"
+        value="dark"
         checked={isDark}
         onChange={toggleTheme}
       />
       <RadioButton
         label="Light"
-        value={'ar'}
+        name="theme"
+        value="light"
         checked={!isDark}
         onChange={toggleTheme}
       />

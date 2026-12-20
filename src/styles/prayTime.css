@@ -1,0 +1,52 @@
+.prayTimeLight h1,
+.prayTimeLight h2,
+.prayTimeDark h1,
+.prayTimeDark h2 {
+  padding: 0.5em;
+}
+
+.prayTimeLight ul,
+.prayTimeDark ul {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 1em;
+}
+
+.prayTimeLight li,
+.prayTimeDark li {
+  border-radius: var(--border-radius);
+  margin: 0.5em;
+  padding: 0.25em;
+  width: 6.5em;
+  box-shadow: 0 0 8px var(--card-shadow);
+}
+
+.prayTimeLight li h3,
+.prayTimeDark li h3 {
+  padding: 0.25em 0;
+}
+
+.prayTimeLight .active,
+.prayTimeDark .active {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: bolder;
+  box-shadow: 0 2px 15px var(--active-clr-dark);
+}
+
+.prayTimeLight .remainTime,
+.prayTimeDark .remainTime {
+  font-size: 2em;
+  font-weight: bolder;
+  color: var(--accent);
+}
+
+.prayTimeLight .error,
+.prayTimeDark .error {
+  padding: 1em;
+  font-size: 1.25em;
+}

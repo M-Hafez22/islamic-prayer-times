@@ -14,20 +14,27 @@ interface LanguageProviderProps {
   children: ReactNode;
 }
 
-export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-  const [language, setLanguage] = useState<string>('');
+/**
+ * Get the saved language, or the browser language on the first run (Arabic if unknown)
+ */
+export const getInitialLanguage = (): string => {
+  const storedLanguage = localStorage.getItem('language');
+  if (storedLanguage === 'en' || storedLanguage === 'ar') {
+    return storedLanguage;
+  }
+  const browserLanguage = navigator.language;
+  if (!browserLanguage) {
+    return 'ar';
+  }
+  return browserLanguage.startsWith('ar') ? 'ar' : 'en';
+};
 
-  useEffect(() => {
-    const storedLanguage = localStorage.getItem('language');
-    if (storedLanguage) {
-      console.log(storedLanguage)
-      setLanguage(storedLanguage);
-    }
-  }, []);
+export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
+  const [language, setLanguage] = useState<string>(getInitialLanguage);
 
   useEffect(() => {
     localStorage.setItem('language', language);
-    console.log("Set Language to ",localStorage.getItem('language'))
+    document.documentElement.lang = language;
   }, [language]);
 
   return (

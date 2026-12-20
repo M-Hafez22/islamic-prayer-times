@@ -1,11 +1,10 @@
-@import "config";
-@import "clock";
-@import "date";
-@import "prayTime";
-@import "./footer/footer";
-@import "./footer/toggleThemes";
-@import "./footer/settings";
-@import "./footer/radioButton";
+@import "./variables.css";
+@import "./clock.css";
+@import "./date.css";
+@import "./prayTime.css";
+@import "./footer/footer.css";
+@import "./footer/settings.css";
+@import "./footer/radioButton.css";
 
 /*
 App
@@ -14,8 +13,6 @@ App
 * {
   margin: 0;
   padding: 0;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -26,19 +23,14 @@ App
   min-height: 100vh;
   width: 100vw;
   text-align: center;
-  color: $clr;
   font-size: 11px;
   transition: all 0.5s ease;
 }
 
-.dark{
-  background-color: $clr-dark;
-  color: $clr-light;
-}
-
-.light{
-  background-color: $clr-light;
-  color: $clr-dark;
+.dark,
+.light {
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 @media only screen and (min-width: 360px) {
@@ -46,7 +38,6 @@ App
     font-size: 12px;
   }
 }
-
 
 @media only screen and (min-width: 700px) {
   .app {

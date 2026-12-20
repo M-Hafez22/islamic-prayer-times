@@ -14,6 +14,7 @@ describe('RadioButton', () => {
   it('renders with light theme by default', () => {
     renderWithTheme(false, {
       label: 'TestRadio',
+      name: 'test',
       value: 'testValue',
       onChange: jest.fn(),
       checked: false,
@@ -27,6 +28,7 @@ describe('RadioButton', () => {
   it('renders with dark theme when isDark is true', () => {
     renderWithTheme(true, {
       label: 'TestRadio',
+      name: 'test',
       value: 'testValue',
       onChange: jest.fn(),
       checked: false,
@@ -42,6 +44,7 @@ describe('RadioButton', () => {
 
     renderWithTheme(false, {
       label: 'TestRadio',
+      name: 'test',
       value: 'testValue',
       onChange: handleChange,
       checked: false,
@@ -60,6 +63,7 @@ describe('RadioButton', () => {
       render(
         <RadioButton
           label="TestRadio"
+          name="test"
           value="testValue"
           onChange={jest.fn()}
           checked={false}

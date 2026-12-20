@@ -1,5 +1,5 @@
 import {act} from 'react'
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import { useCurrentDate } from '../useCurrentDate';
 
 jest.useFakeTimers();
@@ -40,4 +40,11 @@ describe('useCurrentDate', () => {
     expect(updatedDate.getTime()).toBeGreaterThan(initialDate.getTime() + 2000);
   });
 
+  it('stops the timer when unmounted', () => {
+    const { unmount } = renderHook(() => useCurrentDate());
+
+    expect(jest.getTimerCount()).toBe(1);
+    unmount();
+    expect(jest.getTimerCount()).toBe(0);
+  });
 });
