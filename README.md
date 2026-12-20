@@ -23,6 +23,7 @@ Go to [Islamic Prayer Times](https://m-hafez22.github.io/islamic-prayer-times/)
 - [Features](#features)
 - [Manual](#manual)
 - [Clone](#clone)
+- [Docker](#docker)
 - [Extension](#extension)
 - [Inspiration](#inspiration)
 - [License](#license)
@@ -74,6 +75,15 @@ From your command line:
 5. when it opens in your browser it will ask for detecting your location choose *Allow*
 
 Run the tests with `pnpm test`.
+
+## Docker
+
+Build and run the app with Docker, then open <http://localhost:3000>
+
+```bash
+docker build -t islamic-prayer-times .
+docker run --rm -p 3000:80 islamic-prayer-times
+```
 
 ## Extension
 
