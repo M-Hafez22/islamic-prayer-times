@@ -19,7 +19,7 @@ function RadioButton({ label, value, onChange, checked }: PropsType) {
     return (
         <input
             data-testid={label}
-            label={label}
+            data-label={label}
             type="radio"
             id={label}
             onChange={onChange}
