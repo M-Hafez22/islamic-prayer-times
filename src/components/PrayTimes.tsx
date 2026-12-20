@@ -21,7 +21,7 @@ function PrayTimes() {
     throw new Error("useContext must be used within a FetchedDataProvider")
   }
 
-  const { loaded, data } = fetchedDataContext
+  const { loaded, data, error } = fetchedDataContext
 
   // Get Prayer Time
   const timings = loaded && data?.timings
@@ -82,6 +82,13 @@ function PrayTimes() {
         {loaded && prayerTimeList}
       </ul>
       {loaded && <RemainTime text={text} prayer={prayer} time={remaineTime} />}
+      {!loaded && error && (
+        <p className="error" role="alert">
+          {language === "ar"
+            ? "تعذر تحميل مواقيت الصلاة، تحقق من اتصالك بالإنترنت"
+            : "Could not load the prayer times, check your internet connection"}
+        </p>
+      )}
     </div>
   )
 }

@@ -1,23 +1,81 @@
+import { act } from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
-import { useFetch } from '../useFetch';
+import { RETRY_DELAY, useFetch } from '../useFetch';
+
+const response = (body: unknown, ok = true, status = 200) =>
+  Promise.resolve({ ok, status, json: () => Promise.resolve(body) } as Response);
 
 describe('useFetch', () => {
-    it('fetches data from an API and returns the data and loading state', async () => {
-        const mockSuccessResponse = { data: 'test data' };
-        const mockJsonPromise = Promise.resolve(mockSuccessResponse);
-        const mockFetchPromise = Promise.resolve({
-            json: () => mockJsonPromise,
-        });
-        const mockFetch = jest.spyOn(global, 'fetch').mockImplementation(() => mockFetchPromise as unknown as Promise<Response>);
+  let mockFetch: jest.SpyInstance;
 
-        const { result } = renderHook(() => useFetch<string>('https://test.com'));
+  beforeEach(() => {
+    mockFetch = jest.spyOn(global, 'fetch');
+  });
 
-        expect(result.current[0]).toBe(false); // check initial loading state
-        expect(result.current[1]).toBe(null); // check initial data state
+  afterEach(() => {
+    mockFetch.mockRestore();
+    jest.useRealTimers();
+  });
 
-        await waitFor(() => expect(result.current[0]).toBe(true)); // check loading state after fetch
-        expect(result.current[1]).toBe('test data'); // check data after fetch
+  it('fetches data from an API and returns the data and loading state', async () => {
+    mockFetch.mockImplementation(() => response({ data: 'test data' }));
 
-        mockFetch.mockClear();
+    const { result } = renderHook(() => useFetch<string>('https://test.com'));
+
+    expect(result.current).toEqual({ loaded: false, data: null, error: null });
+
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    expect(result.current.data).toBe('test data');
+    expect(mockFetch).toHaveBeenCalledWith('https://test.com', expect.anything());
+  });
+
+  it('waits while the URL is null', () => {
+    const { result } = renderHook(() => useFetch<string>(null));
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(result.current.loaded).toBe(false);
+  });
+
+  it('returns an error when the response is not ok', async () => {
+    mockFetch.mockImplementation(() => response({}, false, 500));
+
+    const { result } = renderHook(() => useFetch<string>('https://test.com'));
+
+    await waitFor(() => expect(result.current.error).not.toBeNull());
+    expect(result.current.error?.message).toBe('Request failed with status 500');
+    expect(result.current.loaded).toBe(false);
+  });
+
+  it('retries after a failed request', async () => {
+    jest.useFakeTimers();
+    mockFetch
+      .mockImplementationOnce(() => Promise.reject(new Error('Network error')))
+      .mockImplementation(() => response({ data: 'test data' }));
+
+    const { result } = renderHook(() => useFetch<string>('https://test.com'));
+
+    await waitFor(() => expect(result.current.error?.message).toBe('Network error'));
+
+    act(() => {
+      jest.advanceTimersByTime(RETRY_DELAY);
     });
+
+    await waitFor(() => expect(result.current.data).toBe('test data'));
+    expect(result.current.error).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('cancels the previous request when the URL changes', async () => {
+    mockFetch.mockImplementation((url: string) => response({ data: url }));
+
+    const { result, rerender } = renderHook(({ url }) => useFetch<string>(url), {
+      initialProps: { url: 'https://first.com' },
+    });
+    const firstSignal: AbortSignal = mockFetch.mock.calls[0][1].signal;
+
+    rerender({ url: 'https://second.com' });
+
+    expect(firstSignal.aborted).toBe(true);
+    await waitFor(() => expect(result.current.data).toBe('https://second.com'));
+  });
 });

@@ -197,6 +197,48 @@ describe("PrayTimes Component", () => {
     });
   });
 
+  describe("Loading errors", () => {
+    const errorContextValue = {
+      loaded: false,
+      data: null,
+      error: new Error("Network error"),
+    };
+
+    it.each([
+      ["en", "Could not load the prayer times, check your internet connection"],
+      ["ar", "تعذر تحميل مواقيت الصلاة، تحقق من اتصالك بالإنترنت"],
+    ])("shows an error message in %s when loading fails", (language, message) => {
+      render(
+        <FetchedDataContext.Provider value={errorContextValue}>
+          <LanguageContext.Provider value={{ language, setLanguage: () => {} }}>
+            <ThemeContext.Provider value={themeContextValue}>
+              <PrayTimes />
+            </ThemeContext.Provider>
+          </LanguageContext.Provider>
+        </FetchedDataContext.Provider>
+      );
+
+      expect(screen.getByRole("alert")).toHaveTextContent(message);
+    });
+
+    it("keeps showing the loaded data when refreshing fails", () => {
+      render(
+        <FetchedDataContext.Provider
+          value={{ ...fetchedDataContextValue, error: new Error("Network error") }}
+        >
+          <LanguageContext.Provider value={{ language: "en", setLanguage: () => {} }}>
+            <ThemeContext.Provider value={themeContextValue}>
+              <PrayTimes />
+            </ThemeContext.Provider>
+          </LanguageContext.Provider>
+        </FetchedDataContext.Provider>
+      );
+
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(screen.getByText("01:00:00")).toBeInTheDocument();
+    });
+  });
+
   describe("Theme classes", () => {
     it('applies "prayTimeLight" class when isDark is false', () => {
       render(
