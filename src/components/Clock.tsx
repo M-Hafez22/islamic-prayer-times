@@ -26,9 +26,9 @@ export default function Clock() {
   return (
     <div
       className='clock'
-      style={{ flexDirection: language === "ar" ? "row-reverse" : "row"}}>
+      dir={language === "ar" ? "rtl" : "ltr"}>
 
-      <h2>
+      <h2 dir="ltr">
         {to12Format(currentTime)}
         <span>
           :{addLeadingZero(date.getSeconds())}

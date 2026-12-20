@@ -21,12 +21,14 @@ export default function LanguageToggle() {
       <div className='radio'>
         <RadioButton
           label="english"
+          name="language"
           value={'en'}
           checked={language === "en"}
           onChange={(e: { currentTarget: { value: string; }; }) => toggle(e)}
         />
         <RadioButton
           label="عربى"
+          name="language"
           value={'ar'}
           checked={language === "ar"}
           onChange={(e: { currentTarget: { value: string; }; }) => toggle(e)}

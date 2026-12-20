@@ -89,6 +89,20 @@ describe('LanguageProvider', () => {
   });
 });
 
+describe('document language', () => {
+  it('sets the html lang attribute', () => {
+    localStorageMock.setItem('language', 'ar');
+
+    render(
+      <LanguageProvider>
+        <div />
+      </LanguageProvider>
+    );
+
+    expect(document.documentElement.lang).toBe('ar');
+  });
+});
+
 describe('getInitialLanguage', () => {
   const setBrowserLanguage = (language: string | undefined) =>
     Object.defineProperty(window.navigator, 'language', { value: language, configurable: true });
