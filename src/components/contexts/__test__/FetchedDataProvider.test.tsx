@@ -41,7 +41,7 @@ describe('FetchedDataProvider', () => {
   });
 
   it('provides loaded as false when useFetch is loading', () => {
-    mockUseFetch.mockReturnValue([null, null]);
+    mockUseFetch.mockReturnValue([false, null]);
 
     let contextValue: any;
     const TestComponent = () => {
