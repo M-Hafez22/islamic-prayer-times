@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook, waitFor } from '@testing-library/react';
 import { useFetch } from '../useFetch';
 
 describe('useFetch', () => {
@@ -10,14 +10,12 @@ describe('useFetch', () => {
         });
         const mockFetch = jest.spyOn(global, 'fetch').mockImplementation(() => mockFetchPromise as unknown as Promise<Response>);
 
-        const { result, waitForNextUpdate } = renderHook(() => useFetch<string>('https://test.com'));
+        const { result } = renderHook(() => useFetch<string>('https://test.com'));
 
         expect(result.current[0]).toBe(false); // check initial loading state
         expect(result.current[1]).toBe(null); // check initial data state
 
-        await waitForNextUpdate(); // wait for hook update
-
-        expect(result.current[0]).toBe(true); // check loading state after fetch
+        await waitFor(() => expect(result.current[0]).toBe(true)); // check loading state after fetch
         expect(result.current[1]).toBe('test data'); // check data after fetch
 
         mockFetch.mockClear();

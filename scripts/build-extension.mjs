@@ -20,7 +20,7 @@ if (!browsers.includes(browser)) {
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 const run = (command, args, env = {}) => {
-  const { status } = spawnSync(command, args, {
+  const { status } = spawnSync([command, ...args].join(' '), {
     stdio: 'inherit',
     shell: true,
     env: { ...process.env, ...env },

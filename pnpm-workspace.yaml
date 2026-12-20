@@ -1,0 +1,8 @@
+allowBuilds:
+  core-js: false
+  core-js-pure: false
+
+peerDependencyRules:
+  allowedVersions:
+    # react-scripts 5 declares TypeScript 3 or 4 but works with 5
+    react-scripts>typescript: '5'
