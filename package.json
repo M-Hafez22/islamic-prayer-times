@@ -23,8 +23,6 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "buildextension": "INLINE_RUNTIME_CHUNK=false react-scripts build",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
     "test": "react-scripts test",
     "test:coverage": "react-scripts test  --coverage --watchAll",
     "eject": "react-scripts eject"
@@ -49,7 +47,6 @@
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
-    "gh-pages": "^6.1.1",
     "mini-css-extract-plugin": "2.9.0"
   },
   "jest": {
@@ -67,5 +64,6 @@
         "statements": -10
       }
     }
-  }
+  },
+  "packageManager": "pnpm@12.11.2"
 }
