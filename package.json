@@ -1,7 +1,7 @@
 {
   "homepage": "https://m-hafez22.github.io/islamic-prayer-times/",
   "name": "islamic-prayer-times",
-  "version": "0.1.0",
+  "version": "1.1.5",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.3.1",
@@ -22,7 +22,9 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "buildextension": "INLINE_RUNTIME_CHUNK=false react-scripts build",
+    "build:firefox": "node scripts/build-extension.mjs firefox",
+    "build:chrome": "node scripts/build-extension.mjs chrome",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox",
     "test": "react-scripts test",
     "test:coverage": "react-scripts test  --coverage --watchAll",
     "eject": "react-scripts eject"
@@ -47,7 +49,8 @@
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
-    "mini-css-extract-plugin": "2.9.0"
+    "mini-css-extract-plugin": "2.9.0",
+    "web-ext": "^10.10.0"
   },
   "jest": {
     "collectCoverageFrom": [
