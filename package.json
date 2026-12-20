@@ -1,7 +1,7 @@
 {
   "homepage": "https://m-hafez22.github.io/islamic-prayer-times/",
   "name": "islamic-prayer-times",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "private": true,
   "dependencies": {
     "react": "^18.3.1",
