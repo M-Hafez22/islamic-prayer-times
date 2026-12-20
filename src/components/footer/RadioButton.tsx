@@ -2,11 +2,12 @@ import { useContext } from 'react'
 import { ThemeContext } from '../contexts/ThemeContext'
 interface PropsType {
     label: string,
+    name: string,
     value: string,
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => void,
     checked: boolean
 }
-function RadioButton({ label, value, onChange, checked }: PropsType) {
+function RadioButton({ label, name, value, onChange, checked }: PropsType) {
 
     // Toggle Themes (Dark, Light)
     const themeContext = useContext(ThemeContext);
@@ -23,10 +24,10 @@ function RadioButton({ label, value, onChange, checked }: PropsType) {
             type="radio"
             id={label}
             onChange={onChange}
-            name={label}
+            name={name}
             value={value}
             checked={checked}
-            className={isDark ? "dark " : "light"}
+            className={isDark ? "dark" : "light"}
         />
     )
 }
