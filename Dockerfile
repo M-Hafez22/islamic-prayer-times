@@ -1,13 +1,20 @@
-FROM node:20-alpine
+# Build the web app
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
-COPY package.json .
+RUN corepack enable
 
-RUN yarn
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
+# Serve from the root instead of the GitHub Pages path
+RUN PUBLIC_URL=/ pnpm build
 
-EXPOSE 3000
+# Serve the static files
+FROM nginx:alpine
 
-CMD ["yarn", "start"]
+COPY --from=build /app/build /usr/share/nginx/html
+
+EXPOSE 80
