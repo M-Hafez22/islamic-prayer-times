@@ -25,7 +25,7 @@ export default function HijriDate() {
   const { gregorian, hijri } = data.date
 
   return (
-    <div className="date">
+    <div className="date" dir={language === "ar" ? "rtl" : "ltr"}>
       {language === "en" ? (
         <h2>
           {gregorian.weekday.en} {hijri.day} {hijri.month.en} {hijri.year}

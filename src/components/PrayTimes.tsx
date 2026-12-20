@@ -66,8 +66,9 @@ function PrayTimes() {
     <div
       className={isDark ? "prayTimeDark" : "prayTimeLight"}
       data-testid={"prayTime"}
+      dir={language === "ar" ? "rtl" : "ltr"}
     >
-      <ul style={{ flexDirection: language === "ar" ? "row-reverse" : "row" }}>
+      <ul>
         {timings && prayerTimeList}
       </ul>
       {timings && <RemainTime text={text} prayer={prayer} time={remaineTime} />}

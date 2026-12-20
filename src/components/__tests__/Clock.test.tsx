@@ -87,7 +87,7 @@ describe('Clock', () => {
     expect(screen.getByText('مساءً')).toBeInTheDocument();
   });
 
-  it('applies row-reverse style for Arabic language', () => {
+  it('uses right to left direction for Arabic language', () => {
     jest.setSystemTime(new Date('2022-01-01T10:15:30'));
 
     const { container } = render(
@@ -96,10 +96,10 @@ describe('Clock', () => {
       </LanguageContext.Provider>
     );
 
-    expect(container.firstChild).toHaveStyle('flex-direction: row-reverse');
+    expect(container.firstChild).toHaveAttribute('dir', 'rtl');
   });
 
-  it('applies row style for English language', () => {
+  it('uses left to right direction for English language', () => {
     jest.setSystemTime(new Date('2022-01-01T10:15:30'));
 
     const { container } = render(
@@ -108,7 +108,7 @@ describe('Clock', () => {
       </LanguageContext.Provider>
     );
 
-    expect(container.firstChild).toHaveStyle('flex-direction: row');
+    expect(container.firstChild).toHaveAttribute('dir', 'ltr');
   });
 
   it('throws an error if used outside LanguageProvider', () => {
