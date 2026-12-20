@@ -78,4 +78,20 @@ describe('useFetch', () => {
     expect(firstSignal.aborted).toBe(true);
     await waitFor(() => expect(result.current.data).toBe('https://second.com'));
   });
+
+  it('ignores a request cancelled by unmounting', async () => {
+    jest.useFakeTimers();
+    mockFetch.mockImplementation((_url: string, { signal }: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+      })
+    );
+
+    const { result, unmount } = renderHook(() => useFetch<string>('https://test.com'));
+    unmount();
+    await Promise.resolve();
+
+    expect(result.current.error).toBeNull();
+    expect(jest.getTimerCount()).toBe(0);
+  });
 });
