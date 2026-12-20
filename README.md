@@ -79,47 +79,39 @@ From your command line:
 
 > It's available on Mozilla Add-ons as [Islamic Prayer Times](https://addons.mozilla.org/en-US/firefox/addon/islamic-prayer-times/)
 
-### Build for firefox
+The extension replaces the browser's new tab page. Its manifest is generated from the files in [extension](./extension):
+[manifest.json](./extension/manifest.json) is shared, and `manifest.<browser>.json` adds browser specific settings.
+The version is taken from [package.json](./package.json).
 
-- Open [package.json](./package.json) and make sure that **homepage** set to **.** the current directory
+### Build for Firefox
 
-  ```json
-  "homepage": "."
-  ```
+```bash
+pnpm build:firefox
+```
 
-- Open [manifest.json](./public/manifest.json) in the public directory and make sure that **manifest_version** is set to **2**
-
-  ```json
-  "manifest_version": 2,
-  ```
-
-- Now run buildextension script
-
-  ```bash
-  npm run buildextension
-  ```
+The unpacked extension is written to `dist/firefox` and the zip to `dist/islamic-prayer-times-firefox-<version>.zip`.
+To try it, open `about:debugging#/runtime/this-firefox` and load `dist/firefox/manifest.json` as a temporary add-on.
 
 ### Build for Chrome
 
-> You can download the Chrome extension release from [Here](https://github.com/M-Hafez22/islamic-prayer-times/releases/download/v1.1.5/islamic-prayer-times-chrome-extention-v1.1.5.zip)
+```bash
+pnpm build:chrome
+```
 
-- Open [package.json](./package.json) and make sure that **homepage** set to **.** the current directory
+The unpacked extension is written to `dist/chrome`. To try it, open `chrome://extensions`, enable *Developer mode*, and load `dist/chrome` with *Load unpacked*.
 
-  ```json
-  "homepage": "."
-  ```
+### Release
 
-- Open [manifest.json](./public/manifest.json) in the public directory and make sure that **manifest_version** is set to **3**
+[GitHub Actions](./.github/workflows) take care of publishing:
 
-  ```json
-  "manifest_version": 3,
-  ```
+- Every push to `main` deploys the web app to GitHub Pages.
+- Pushing a version tag builds both extensions, attaches them to a GitHub release, and submits the Firefox one to Mozilla Add-ons.
 
-- Now run buildextension script
+  1. Update `version` in [package.json](./package.json), e.g. `1.2.0`, and commit.
+  2. Tag and push: `git tag v1.2.0 && git push origin main v1.2.0`
 
-  ```bash
-  npm run buildextension
-  ```
+Submitting to Mozilla Add-ons needs the `AMO_API_KEY` and `AMO_API_SECRET` repository secrets,
+created from the [AMO API keys page](https://addons.mozilla.org/en-US/developers/addon/api/key/).
 
 ### RainWallpaper
 
