@@ -1,26 +1,53 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+export interface Coordinates {
+    latitude: number
+    longitude: number
+}
+
+// Cairo, used when the location is blocked, unsupported or takes too long
+export const DEFAULT_LOCATION: Coordinates = { latitude: 30.008, longitude: 31.2194 }
+
+// How long to wait for the location before falling back to the default one
+export const LOCATION_TIMEOUT = 5000
 
 /**
  * Get the Current location of the user
- * 
- * @returns {[string, string]}
+ *
+ * @returns {Coordinates | null} the location, or null while it is being detected
  */
 
-export const useLocation = () => {
-    const [latitude, setLatitude] = useState("30.008");
-    const [longitude, setLongitude] = useState("31.2194");
+export const useLocation = (): Coordinates | null => {
+    const [location, setLocation] = useState<Coordinates | null>(null)
 
-    // get current location 
-    const success = (position: GeolocationPosition) => {
-        setLatitude(position.coords.latitude.toString());
-        setLongitude(position.coords.longitude.toString());
-    }
+    useEffect(() => {
+        if (!navigator.geolocation) {
+            setLocation(DEFAULT_LOCATION)
+            return
+        }
 
-    const error = (error: GeolocationPositionError) => { console.log(error.message); }
+        let active = true
+        const fallBack = () => setLocation(current => current ?? DEFAULT_LOCATION)
 
-    !navigator.geolocation ?
-        console.log('Geolocation is not supported by your browser') :
-        navigator.geolocation.getCurrentPosition(success, error);
+        // The permission prompt can stay open forever, so don't wait for it
+        const timer = setTimeout(fallBack, LOCATION_TIMEOUT)
 
-    return [latitude, longitude]
+        navigator.geolocation.getCurrentPosition(
+            ({ coords }) => {
+                clearTimeout(timer)
+                if (active) setLocation({ latitude: coords.latitude, longitude: coords.longitude })
+            },
+            () => {
+                clearTimeout(timer)
+                if (active) fallBack()
+            }
+        )
+
+        return () => {
+            active = false
+            clearTimeout(timer)
+        }
+    }, [])
+
+    return location
 }
