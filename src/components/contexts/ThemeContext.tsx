@@ -12,17 +12,14 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [isDark, setIsDark] = useState<boolean>(false);
+  // Read the saved theme before the first render to avoid a flash of the light theme
+  const [isDark, setIsDark] = useState<boolean>(() => localStorage.getItem("isDark") === "true");
 
-  const toggleTheme = () => {
-    localStorage.setItem("isDark", JSON.stringify(!isDark));
-    setIsDark(!isDark);
-  };
+  const toggleTheme = () => setIsDark(current => !current);
 
   useEffect(() => {
-    const storedIsDark = localStorage.getItem("isDark") === "true";
-    setIsDark(storedIsDark);
-  }, []);
+    localStorage.setItem("isDark", JSON.stringify(isDark));
+  }, [isDark]);
 
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
