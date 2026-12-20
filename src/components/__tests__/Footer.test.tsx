@@ -4,6 +4,7 @@ import { FetchedDataContext, FetchedDataProvider } from '../contexts/FetchedData
 import { LanguageContext, LanguageProvider } from '../contexts/languageContext';
 import { ThemeContext, ThemeProvider } from '../contexts/ThemeContext';
 import Footer from '../Footer';
+import { FetchedData } from '../../types';
 
 
 // Helper function to render the Footer outside of a ThemeProvider
@@ -61,7 +62,7 @@ describe('Footer', () => {
             <LanguageContext.Provider value={{ language: "ar", setLanguage: () => {} }}>
                 <FetchedDataContext.Provider value={{
                     loaded: true,
-                    data: { timings: { Fajr: '05:00', Dhuhr: '12:00', Asr: '15:00', Maghrib: '18:00', Isha: '20:00' }, meta: { timezone: 'Africa/Cairo', method: { name: "Egyptian General Authority of Survey" } } }
+                    data: { timings: { Fajr: '05:00', Dhuhr: '12:00', Asr: '15:00', Maghrib: '18:00', Isha: '20:00' }, meta: { timezone: 'Africa/Cairo', method: { name: "Egyptian General Authority of Survey" } } } as FetchedData
                 }}>
                     <ThemeContext.Provider value={{ isDark: false, toggleTheme: () => {} }}>
                         <Footer />
@@ -77,7 +78,7 @@ describe('Footer', () => {
             <LanguageContext.Provider value={{ language: "ar", setLanguage: () => {} }}>
                 <FetchedDataContext.Provider value={{
                     loaded: true,
-                    data: { timings: { Fajr: '05:00', Dhuhr: '12:00', Asr: '15:00', Maghrib: '18:00', Isha: '20:00' }, meta: { timezone: 'Africa/Cairo', method: { name: "Egyptian General Authority of Survey" } } }
+                    data: { timings: { Fajr: '05:00', Dhuhr: '12:00', Asr: '15:00', Maghrib: '18:00', Isha: '20:00' }, meta: { timezone: 'Africa/Cairo', method: { name: "Egyptian General Authority of Survey" } } } as FetchedData
                 }}>
                     <ThemeContext.Provider value={{ isDark: true, toggleTheme: () => {} }}>
                         <Footer />

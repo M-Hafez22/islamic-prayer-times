@@ -34,7 +34,7 @@ describe('LanguageProvider', () => {
     render(
       <LanguageProvider>
         <LanguageContext.Consumer>
-          {({ language }) => <div>{language}</div>}
+          {(context) => <div>{context?.language}</div>}
         </LanguageContext.Consumer>
       </LanguageProvider>
     );
@@ -46,10 +46,10 @@ describe('LanguageProvider', () => {
     render(
       <LanguageProvider>
         <LanguageContext.Consumer>
-          {({ language, setLanguage }) => (
+          {(context) => context && (
             <>
-              <div>{language}</div>
-              <button onClick={() => setLanguage('fr')}>Change Language</button>
+              <div>{context.language}</div>
+              <button onClick={() => context.setLanguage('fr')}>Change Language</button>
             </>
           )}
         </LanguageContext.Consumer>
@@ -68,10 +68,10 @@ describe('LanguageProvider', () => {
     render(
       <LanguageProvider>
         <LanguageContext.Consumer>
-          {({ language, setLanguage }) => (
+          {(context) => context && (
             <>
-              <div>{`Language: ${language}`}</div>
-              <button onClick={() => setLanguage('es')}>Set Spanish</button>
+              <div>{`Language: ${context.language}`}</div>
+              <button onClick={() => context.setLanguage('es')}>Set Spanish</button>
             </>
           )}
         </LanguageContext.Consumer>
