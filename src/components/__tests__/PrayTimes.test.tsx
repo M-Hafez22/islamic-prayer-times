@@ -197,6 +197,57 @@ describe("PrayTimes Component", () => {
     });
   });
 
+  describe("Prayer list", () => {
+    it("shows only the five prayers and does not change the fetched data", () => {
+      const timings = {
+        Fajr: "05:00",
+        Sunrise: "06:30",
+        Dhuhr: "12:00",
+        Asr: "15:00",
+        Sunset: "17:58",
+        Maghrib: "18:00",
+        Isha: "20:00",
+        Imsak: "04:50",
+        Midnight: "00:00",
+        Firstthird: "22:00",
+        Lastthird: "02:00",
+      };
+      const value = {
+        ...fetchedDataContextValue,
+        data: { ...fetchedDataContextValue.data, timings },
+      };
+
+      render(
+        <FetchedDataContext.Provider value={value}>
+          <LanguageContext.Provider value={{ language: "en", setLanguage: () => {} }}>
+            <ThemeContext.Provider value={themeContextValue}>
+              <PrayTimes />
+            </ThemeContext.Provider>
+          </LanguageContext.Provider>
+        </FetchedDataContext.Provider>
+      );
+
+      expect(screen.getAllByText("PrayCard")).toHaveLength(5);
+      expect(useNextPrayer).toHaveBeenCalledWith(["05:00", "12:00", "15:00", "18:00", "20:00"]);
+      expect(timings).toHaveProperty("Sunrise");
+    });
+
+    it("shows nothing when there is no data", () => {
+      render(
+        <FetchedDataContext.Provider value={{ loaded: true, data: null }}>
+          <LanguageContext.Provider value={{ language: "en", setLanguage: () => {} }}>
+            <ThemeContext.Provider value={themeContextValue}>
+              <PrayTimes />
+            </ThemeContext.Provider>
+          </LanguageContext.Provider>
+        </FetchedDataContext.Provider>
+      );
+
+      expect(screen.queryByText("PrayCard")).not.toBeInTheDocument();
+      expect(screen.queryByText(/Remaining time to/)).not.toBeInTheDocument();
+    });
+  });
+
   describe("Loading errors", () => {
     const errorContextValue = {
       loaded: false,

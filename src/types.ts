@@ -4,7 +4,7 @@ export interface Timings {
   Asr: string
   Maghrib: string
   Isha: string
-  [key: string]: string // To allow additional properties for easy deletion
+  [key: string]: string // The API also returns Sunrise, Sunset, Imsak, Midnight, ...
 }
 
 export interface DateInfo {
