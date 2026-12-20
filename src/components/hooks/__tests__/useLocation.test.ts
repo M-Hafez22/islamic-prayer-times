@@ -70,15 +70,13 @@ describe('useLocation', () => {
 
     // Temporarily override the global navigator.geolocation
     const originalGeolocation = global.navigator.geolocation;
-    // @ts-ignore
-    delete global.navigator.geolocation;
-    global.navigator.geolocation = undefined;
+    Object.defineProperty(global.navigator, 'geolocation', { value: undefined });
 
     renderHook(() => useLocation());
 
     expect(consoleSpy).toHaveBeenCalledWith('Geolocation is not supported by your browser');
 
     // Restore the original navigator.geolocation
-    global.navigator.geolocation = originalGeolocation;
+    Object.defineProperty(global.navigator, 'geolocation', { value: originalGeolocation });
   });
 });

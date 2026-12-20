@@ -8,8 +8,8 @@ import {useEffect, useState} from 'react'
  * 
  */
 
-export const useFetch = (url: string) => {
-    const [fetcheddata, setFetchedData] = useState(null);
+export const useFetch = <T>(url: string): [boolean, T | null] => {
+    const [fetcheddata, setFetchedData] = useState<T | null>(null);
     // true if the data is fetched 
     const [Loaded, setLoaded] = useState(false);
 

@@ -8,9 +8,9 @@ describe('useFetch', () => {
         const mockFetchPromise = Promise.resolve({
             json: () => mockJsonPromise,
         });
-        const mockFetch = jest.spyOn(global, 'fetch').mockImplementation(() => mockFetchPromise);
+        const mockFetch = jest.spyOn(global, 'fetch').mockImplementation(() => mockFetchPromise as unknown as Promise<Response>);
 
-        const { result, waitForNextUpdate } = renderHook(() => useFetch('https://test.com'));
+        const { result, waitForNextUpdate } = renderHook(() => useFetch<string>('https://test.com'));
 
         expect(result.current[0]).toBe(false); // check initial loading state
         expect(result.current[1]).toBe(null); // check initial data state

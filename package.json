@@ -24,6 +24,7 @@
     "build:firefox": "node scripts/build-extension.mjs firefox",
     "build:chrome": "node scripts/build-extension.mjs chrome",
     "lint:firefox": "web-ext lint --source-dir dist/firefox",
+    "typecheck": "tsc",
     "test": "react-scripts test",
     "test:coverage": "react-scripts test  --coverage --watchAll",
     "eject": "react-scripts eject"
@@ -55,8 +56,7 @@
     "collectCoverageFrom": [
       "src/**/*.{js,jsx,ts,tsx}",
       "!src/types.ts",
-      "!src/index.tsx",
-      "!src/serviceWorker.ts"
+      "!src/index.tsx"
     ],
     "coverageThreshold": {
       "global": {
